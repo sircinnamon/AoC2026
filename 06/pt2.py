@@ -88,19 +88,34 @@ expected_coords = {
 	2: (29,59),
 	3: (56,35)
 }
+
 coords = {}
 for y in range(gridsize):
 	for x in range(gridsize):
 		if grid[y][x] in [1,2,3,2026] :
 			coords[grid[y][x]] = (x,y)
+while coords[2] != expected_coords[2] or coords[3] != expected_coords[3]:
+	if (coords[1][0] - coords[2][0]) == (expected_coords[1][0] - expected_coords[2][0])*-1:
+		for k in coords:
+			coords[k] = ((gridsize-1)-coords[k][0], coords[k][1])
+
+	if (coords[1][1] - coords[2][1]) == (expected_coords[1][1] - expected_coords[2][1])*-1:
+		for k in coords:
+			coords[k] = (coords[k][0], (gridsize-1)-coords[k][1])
+	# offset to expected
+	dx = expected_coords[1][0] - coords[1][0]
+	dy = expected_coords[1][1] - coords[1][1]
+	for k in coords:
+		coords[k] = (coords[k][0]+dx, coords[k][1]+dy)
+
+	if coords[2] != expected_coords[2] or coords[3] != expected_coords[3]:
+		for k in coords:
+			coords[k] = (coords[k][1], gridsize-1-coords[k][0])
+
 
 # coords end up mirrored (checked manually x_x)
-for k in coords:
-	coords[k] = ((gridsize-1)-coords[k][0], (gridsize-1)-coords[k][1])
-# offset to expected
-dx = expected_coords[1][0] - coords[1][0]
-dy = expected_coords[1][1] - coords[1][1]
-for k in coords:
-	coords[k] = (coords[k][0]+dx, coords[k][1]+dy)
+# for k in coords:
+# 	coords[k] = ((gridsize-1)-coords[k][0], (gridsize-1)-coords[k][1])
+
 print(coords[2026])
-# 12:47pm...
+# 11:47pm...
